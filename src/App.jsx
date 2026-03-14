@@ -6,13 +6,8 @@ import { useRef, useMemo, useEffect, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import VolumetricCone from './VolumentricCone'
-import ScrollTrigger from './ScrollTrigger'
-import ScrollTrigger1 from './ScrollTrigger1'
-import ScrollTrigger2 from './ScrollTrigger2'
-import ScrollTrigger3 from './ScrollTrigger3'
-import ScrollTrigger4 from './ScrollTrigger4'
-import ScrollTrigger5 from './ScrollTrigger5'
-import ScrollTrigger6 from './ScrollTrigger6'
+import SceneController from './SceneController'
+import { ScrollContext } from './ScrollContext'
 import Eye from './eye'
 
 
@@ -342,7 +337,7 @@ export default function App() {
         spotLightRef.current.intensity = inST5 ? 0 : 250
         if (coneRef.current) coneRef.current.visible = !inST5
     })
-    return <>
+    return <ScrollContext.Provider value={ scrollPct }>
 
         <fog attach="fog" args={ ['#000000', 8, 10] } />
 
@@ -371,13 +366,7 @@ export default function App() {
         
         <Model ref={ ModelRef } scale={ 5 } position-x={ 0 } position-y={ 0.5 } />
         <FloorMesh />
-        <ScrollTrigger scrollPct={ scrollPct } />
-        <ScrollTrigger1 scrollPct={ scrollPct } />
-        <ScrollTrigger2 scrollPct={ scrollPct } />
-        <ScrollTrigger3 scrollPct={ scrollPct } />
-        <ScrollTrigger4 scrollPct={ scrollPct } />
-        <ScrollTrigger5 scrollPct={ scrollPct } />
-        <ScrollTrigger6 scrollPct={ scrollPct } />
+        <SceneController />
         <Eye scrollPct={ scrollPct } />
               
        
@@ -389,5 +378,5 @@ export default function App() {
                 mipmapBlur
             />
         </EffectComposer>
-    </>
+    </ScrollContext.Provider>
 }
